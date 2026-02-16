@@ -1,0 +1,131 @@
+.date-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.selected-doctor-info {
+  background-color: var(--primary-light);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--primary-color);
+}
+
+.selected-doctor-info h3 {
+  color: var(--text-color);
+  margin-bottom: 5px;
+}
+
+.selected-doctor-info p {
+  color: var(--medium-gray);
+}
+
+.dates-container h3 {
+  color: var(--text-color);
+  margin-bottom: 5px;
+}
+
+.dates-description {
+  color: var(--medium-gray);
+  margin-bottom: 20px;
+}
+
+.dates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.date-card {
+  background: white;
+  border: 2px solid var(--light-gray);
+  border-radius: var(--border-radius);
+  padding: 20px 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.date-card:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.date-card.selected {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.date-card.selected .date-day,
+.date-card.selected .date-month {
+  color: white;
+}
+
+.date-day {
+  font-size: 0.9rem;
+  color: var(--medium-gray);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.date-number {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.date-card.selected .date-number {
+  color: white;
+}
+
+.date-month {
+  font-size: 1rem;
+  color: var(--medium-gray);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.no-dates {
+  text-align: center;
+  padding: 40px;
+  color: var(--medium-gray);
+  background-color: var(--light-gray);
+  border-radius: var(--border-radius);
+}
+
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--light-gray);
+}
+
+@media (max-width: 768px) {
+  .dates-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+  
+  .date-number {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dates-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .date-card {
+    padding: 15px 10px;
+  }
+  
+  .date-number {
+    font-size: 1.3rem;
+  }
+}
